@@ -17,28 +17,9 @@
     ai: ["ai", "account"], permissions: ["accessibility", "permission"], permission: ["accessibility", "permission"]
   };
 
-  function tokens(s) {
-    return (s || "").toLowerCase().replace(/[^a-z0-9\s+]/g, " ").split(/\s+/).filter(function (w) {
-      return w.length > 1 && STOPS.indexOf(w) === -1;
-    });
-  }
-
   function match(q) {
-    var toks = tokens(q);
-    if (!toks.length) return null;
-    var expanded = [];
-    toks.forEach(function (t) { expanded.push(t); (SYN[t] || []).forEach(function (x) { expanded.push(x); }); });
-    var best = null, bestScore = 0;
-    window.FAQ.forEach(function (e) {
-      var qh = " " + e.q.toLowerCase() + " ", ah = " " + e.a.toLowerCase() + " ";
-      var score = 0;
-      expanded.forEach(function (t) {
-        if (qh.indexOf(t) !== -1) score += 3;
-        else if (ah.indexOf(t) !== -1) score += 1;
-      });
-      if (score > bestScore) { bestScore = score; best = e; }
-    });
-    return bestScore >= 3 ? best : null;
+    if (typeof window.KS_MATCH === "function") return window.KS_MATCH(q, window.FAQ);
+    return null;
   }
 
   // ---------- styles
@@ -123,7 +104,7 @@
 
   function start() {
     if (started) return; started = true;
-    add("bot", "Hi — ask me anything about Snapfold, Perch or the apps we are building. Or pick one:");
+    add("bot", "Hi — ask me anything about Snapfold, DockEcho or the apps we are building. Or pick one:");
     suggestions([
       { q: "How much is Snapfold?" },
       { q: "Is there a free trial?" },

@@ -1,0 +1,33 @@
+Perch 1.0 — the Dock on every display
+=====================================
+
+Install
+  1. Drag Perch to Applications.
+  2. Open Perch. It runs in the background with no icon in the real Dock and no
+     menu bar item: the per-display dock bars are the app. Right-click any bar
+     for the menu (bigger / smaller icons, default size, rebuild, quit).
+
+What it does
+  macOS draws one Dock, on one screen. Perch puts a copy of that Dock — the
+  same apps, in the same order — along the bottom of every other screen. Your
+  real Dock is left alone. Folders and the Trash are copied too, and hovering
+  an icon fans it out the way the real Dock does. Click an icon to launch the
+  app or bring it to the front.
+
+  It reads the pinned apps from your Dock's own settings, so adding or removing
+  an app in your real Dock updates Perch automatically. It re-checks whenever
+  displays change and every few seconds.
+
+  If "Displays have separate Spaces" is switched on in
+  System Settings > Desktop & Dock, macOS already gives every display its own
+  real Dock — turn that on first. Perch is for the classic setup: one Space,
+  one Dock, and other monitors left without one.
+
+  No special permissions are needed.
+
+Requirements
+  macOS 13 Ventura or later. Universal: Apple silicon and Intel.
+
+Licence
+  One licence covers one person on up to two Macs, and includes all 1.x
+  updates. 14-day full refund, no questions asked: reply to your receipt.

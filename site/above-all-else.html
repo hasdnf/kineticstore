@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Above All Else — the sticky that tells you the day</title>
+<meta name="description" content="An always-on-top sticky panel for the Mac: bold clock, today's meetings from your Calendar, your big todos from Reminders. No account, no subscription, no AI needed. $12.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="/">Irk Solutions</a>
+  <nav><a href="/snapfold.html">Snapfold</a><a href="/dockecho.html">DockEcho</a><a href="/above-all-else.html">Above All Else</a><a href="/faq.html">FAQ</a><a href="/feedback.html">Feedback</a></nav>
+</header>
+
+<h1>Above All Else</h1>
+<p class="lede">A small panel that sits above every window: the time in bold, today's meetings, your big todos. No account. No subscription. No AI needed.</p>
+<p style="color:var(--muted);font-size:15px">$12 when it ships · macOS 13+ · Apple silicon and Intel · in build right now</p>
+
+<h2>What it does</h2>
+<ul>
+  <li><b>A clock you can read from across the desk</b> — bold, with the seconds, and today's date.</li>
+  <li><b>Today's meetings, from your own Calendar</b> — read on your Mac. Nothing to sign into.</li>
+  <li><b>Your big todos, ranked</b> — from Reminders (and Todoist, if you use it), the most urgent first.</li>
+  <li><b>A tomorrow switch</b> — flip to tomorrow in the same panel; it returns to today on its own.</li>
+  <li><b>Yours to place</b> — drag it anywhere on any display, resize the width, seven background colors, transparency from see-through to solid.</li>
+  <li><b>Out of the way</b> — no Dock icon; show or hide it from the menu bar.</li>
+</ul>
+
+<h2>What it does not do</h2>
+<ul>
+  <li>It does not need an account, a login, or an internet connection.</li>
+  <li>It does not send anything anywhere. No analytics, no telemetry.</li>
+  <li>It does not need an AI. Everything on the panel comes from your own Calendar and Reminders.</li>
+</ul>
+
+<h2>Coming</h2>
+<p>Above All Else is in build. Put your email here and you get one message the day it is ready to buy, at $12, with a 14-day trial like the others.</p>
+<form class="waitlist" id="wl" novalidate>
+  <input type="email" id="wl-email" placeholder="you@example.com" aria-label="Your email">
+  <button class="btn" type="submit">Tell me when it is out</button>
+</form>
+<p class="waitnote" id="wl-note">One email, the day it ships. Nothing else.</p>
+<script>
+(function () {
+  var f = document.getElementById("wl"); if (!f) return;
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var e = document.getElementById("wl-email").value.trim(), note = document.getElementById("wl-note");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { note.textContent = "That email does not look right."; return; }
+    fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: "waitlist", app: "Above All Else", email: e, message: "waitlist signup" }) })
+      .then(function (r) { return r.ok ? { ok: true } : r.json().catch(function () { return {}; }); })
+      .then(function (j) {
+        if (j.ok) { note.textContent = "On the list. One email the day Above All Else ships."; f.reset(); }
+        else { note.innerHTML = "The form is not wired up yet — <a href='mailto:hendrik@hendrikexec.com?subject=Above All Else%20waitlist'>email it instead</a>."; }
+      })
+      .catch(function () { note.textContent = "No connection — try again in a minute."; });
+  });
+})();
+</script>
+
+<h2>Want it in the suite?</h2>
+<p>Above All Else will be part of the <b>Desk Suite</b> — the bundle line is <a href="/#suite">on the home page</a>. Members of the suite get every app we ship for one price.</p>
+
+<footer class="site">
+  <p>© 2026 Irk Solutions — tech fixes for everyday irks. <a href="/terms.html">Licence terms</a> · <a href="mailto:hendrik@hendrikexec.com">hendrik@hendrikexec.com</a></p>
+</footer>
+</div>
+<script src="/faq.js"></script>
+<script src="/faq_match.js"></script>
+<script src="/chat.js"></script>
+
+</body>
+</html>

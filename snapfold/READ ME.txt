@@ -1,0 +1,41 @@
+Snapfold 1.0 — window snap zones for every display
+==================================================
+
+Install
+  1. Drag Snapfold to Applications.
+  2. Open Snapfold. It lives in the menu bar (a small split-window icon) and
+     has no Dock icon.
+  3. The first launch asks for Accessibility permission: open System Settings >
+     Privacy & Security > Accessibility and switch Snapfold on. Snapfold needs
+     this to move and resize other apps' windows.
+
+Keyboard shortcuts (Control + Option)
+  ←  →  ↑  ↓          left / right / top / bottom half
+  7  9  1  3          quarters (number-row positions as on the keypad)
+  Shift-1 2 3 4       four full-width vertical rows, top to bottom
+  Space               the zone map — click a zone with the mouse
+  Return              fill / restore the window on its display
+  B                   span the window across all external displays
+
+Mouse
+  Drag a window to a screen edge and drop it for a half. Drag it into a corner
+  and drop it for a quarter. A blue preview shows where it will land.
+
+Every display gets its own zones, worked out from that display's own frame, and
+re-read on every snap — so plugging and unplugging displays just works.
+
+Adjust the fit
+  Windows sit 12 px inside the screen edges and 12 px apart. Change it with:
+      defaults write com.hendrikexec.snapfold inset -int 6
+      defaults write com.hendrikexec.snapfold gap -int 6
+  then quit and reopen Snapfold.
+
+Log
+  ~/Library/Logs/Snapfold.log
+
+Requirements
+  macOS 13 Ventura or later. Universal: Apple silicon and Intel.
+
+Licence
+  One licence covers one person on up to two Macs, and includes all 1.x
+  updates. 14-day full refund, no questions asked: reply to your receipt.
