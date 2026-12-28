@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions — KineticStore</title>
+<meta name="description" content="Answers about Snapfold, Perch, Above All Else, licences, the free trial, refunds and support.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="/">KineticStore</a>
+  <nav><a href="/snapfold.html">Snapfold</a><a href="/perch.html">Perch</a><a href="/feedback.html">Feedback</a></nav>
+</header>
+
+<h1>Questions</h1>
+<p class="lede">Short answers about the apps, the licence and the trial. If yours is not here, the chat button in the corner takes a question, and <a href="mailto:hendrik@hendrikexec.com">hendrik@hendrikexec.com</a> always reaches us.</p>
+
+<h2>Buying and licences</h2>
+<div id="faq-sales"></div>
+
+<h2>Using the apps</h2>
+<div id="faq-support"></div>
+
+<footer class="site">
+  <p>© 2026 KineticStore. <a href="/terms.html">Licence terms</a> · <a href="mailto:hendrik@hendrikexec.com">hendrik@hendrikexec.com</a></p>
+</footer>
+</div>
+<script src="/faq.js"></script>
+<script>
+(function () {
+  function put(id, tag) {
+    var host = document.getElementById(id);
+    window.FAQ.filter(function (e) { return e.tag === tag; }).forEach(function (e) {
+      var d = document.createElement("div");
+      d.className = "qa";
+      var h = document.createElement("h3"); h.textContent = e.q;
+      var p = document.createElement("p"); p.textContent = e.a;
+      d.appendChild(h); d.appendChild(p); host.appendChild(d);
+    });
+  }
+  put("faq-sales", "sales"); put("faq-support", "support");
+})();
+</script>
+<script src="/chat.js"></script>
+</body>
+</html>

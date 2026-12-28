@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell us what is wrong — KineticStore</title>
+<meta name="description" content="Bought one of our apps? Tell us what is broken, what is missing and what you would cut. It goes straight to the person who builds it.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="/">KineticStore</a>
+  <nav><a href="/snapfold.html">Snapfold</a><a href="/perch.html">Perch</a><a href="/faq.html">FAQ</a></nav>
+</header>
+
+<h1>Tell us what is wrong with it.</h1>
+<p class="lede">Bought an app? This is the fastest way to get a fix into the next version. Say what broke, what is missing, or what you would cut. It lands with the person who builds the app, and we reply within 2 business days.</p>
+
+<form id="fb" class="fb-form" novalidate>
+  <label for="app">Which app?</label>
+  <select id="app" name="app">
+    <option value="Snapfold">Snapfold</option>
+    <option value="Perch">Perch</option>
+    <option value="Above All Else (coming)">Above All Else</option>
+    <option value="The store / something else">The store / something else</option>
+  </select>
+
+  <label for="msg">What is broken, missing or irritating?</label>
+  <textarea id="msg" name="message" rows="6" required placeholder="Be as blunt as you like. What were you doing, what happened, what did you expect?"></textarea>
+
+  <label for="email">Your email (so we can reply — optional)</label>
+  <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+
+  <p><button class="btn" type="submit" id="send">Send feedback</button></p>
+  <p id="status" style="color:var(--muted);font-size:15px;min-height:1.4em"></p>
+</form>
+
+<p style="color:var(--muted);font-size:15px">No account, nothing tracked, no mailing list. We only use your email to answer you.</p>
+
+<footer class="site">
+  <p>© 2026 KineticStore. <a href="/terms.html">Licence terms</a> · <a href="mailto:hendrik@hendrikexec.com">hendrik@hendrikexec.com</a></p>
+</footer>
+</div>
+<script>
+(function () {
+  var f = document.getElementById("fb"), st = document.getElementById("status"), btn = document.getElementById("send");
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var msg = document.getElementById("msg").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var app = document.getElementById("app").value;
+    if (msg.length < 3) { st.textContent = "Give us a sentence to work with."; return; }
+    btn.disabled = true; st.textContent = "Sending…";
+    fetch("/api/feedback", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: "feedback", app: app, email: email, message: msg })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok) { st.textContent = "Got it. Thank you — we will reply within 2 business days if you left an email."; f.reset(); btn.disabled = false; return; }
+        // not wired yet (or send failed): fall back to a plain email with everything filled in
+        var subject = encodeURIComponent("Feedback — " + app);
+        var body = encodeURIComponent(msg + "\n\n— " + app + (email ? "\n" + email : ""));
+        st.innerHTML = "The form could not send it. <a href='mailto:hendrik@hendrikexec.com?subject=" + subject + "&body=" + body + "'>Open it in your email app instead</a> — it is already written.";
+        btn.disabled = false;
+      })
+      .catch(function () {
+        var subject = encodeURIComponent("Feedback — " + app);
+        var body = encodeURIComponent(msg + "\n\n— " + app + (email ? "\n" + email : ""));
+        st.innerHTML = "No connection. <a href='mailto:hendrik@hendrikexec.com?subject=" + subject + "&body=" + body + "'>Open it in your email app instead</a>.";
+        btn.disabled = false;
+      });
+  });
+})();
+</script>
+<script src="/faq.js"></script>
+<script src="/chat.js"></script>
+</body>
+</html>

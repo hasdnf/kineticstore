@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapfold — window snap zones for every display</title>
+<meta name="description" content="Snapfold splits every display into snap zones and puts the front window where you pick. Hotkeys, a zone map, drag to the edge. macOS 13+.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="/">KineticStore</a>
+  <nav><a href="/snapfold.html">Snapfold</a><a href="/perch.html">Perch</a><a href="/faq.html">FAQ</a><a href="/feedback.html">Feedback</a></nav>
+</header>
+
+<div class="hero-product">
+  <img class="icon" src="/img/snapfold.png" alt="Snapfold icon" width="128" height="128">
+  <div>
+    <h1>Snapfold</h1>
+    <p class="lede">Window snap zones for every display. Halves, quarters, four stacked rows — by hotkey, by zone map, or by dragging a window to the edge.</p>
+    <p><a class="btn" data-buy="snapfold" href="#">Buy Snapfold — $9</a>
+       <a class="btn secondary" href="/downloads/Snapfold-1.0.dmg">Download free trial</a></p>
+    <p style="color:var(--muted);font-size:15px">14-day trial · $9 one-time · macOS 13+ · Universal</p>
+  </div>
+</div>
+
+<h2>What it does</h2>
+<p>Snapfold sits in the menu bar and does one job: put the front window where you want it, on whichever display it is on. Each display is divided into its own zones from its own size, so a portrait monitor and a wide one each get a layout that fits. It reads the display geometry again every time you snap, so plugging a monitor in or out needs nothing from you.</p>
+
+<div class="zones" aria-hidden="true">
+  <div>left half</div><div>top right</div>
+  <div style="grid-column:2">bottom right</div>
+</div>
+
+<h2>Ways to snap</h2>
+<h3>Hotkeys — Control + Option</h3>
+<table class="keys">
+  <tr><th>Keys</th><th>Where the window goes</th></tr>
+  <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Left / right / top / bottom half</td></tr>
+  <tr><td><kbd>7</kbd> <kbd>9</kbd> <kbd>1</kbd> <kbd>3</kbd></td><td>Quarters — top-left, top-right, bottom-left, bottom-right</td></tr>
+  <tr><td><kbd>Shift</kbd> + <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></td><td>Four full-width rows, top to bottom</td></tr>
+  <tr><td><kbd>Space</kbd></td><td>The zone map — click a zone with the mouse</td></tr>
+  <tr><td><kbd>Return</kbd></td><td>Fill / restore the window on its display</td></tr>
+  <tr><td><kbd>B</kbd></td><td>Span the window across all external displays — a big screen made of two</td></tr>
+</table>
+
+<h3>Mouse</h3>
+<p>Drag a window to a screen edge and drop it for a half. Drag it into a corner and drop it for a quarter. A blue preview shows exactly where it will land before you let go.</p>
+
+<h3>Fill and restore</h3>
+<p>One hotkey fills the window to its display, and the same hotkey puts it back. A clean way back from a window that grew too big.</p>
+
+<h3>Span external displays</h3>
+<p>Press <kbd>Control</kbd>+<kbd>Option</kbd>+<kbd>B</kbd> and the front window stretches across every external display as one wide canvas — good for a wide chart, a timeline, or a video. Press it again to put it back. A thin blue border shows while a window is spanning.</p>
+
+<h2>Good to know</h2>
+<div class="facts">
+  <div class="fact"><b>Permission</b><span>Accessibility — needed to move other apps' windows. Snapfold asks on first launch.</span></div>
+  <div class="fact"><b>Requirements</b><span>macOS 13 Ventura or later. Universal: Apple silicon and Intel.</span></div>
+  <div class="fact"><b>Spacing</b><span>12 px inset and gap by default — adjustable in Terminal, no settings window.</span></div>
+  <div class="fact"><b>Privacy</b><span>No data leaves your Mac except the licence check.</span></div>
+</div>
+
+<h2>Licence</h2>
+<p>$9, one-time. Covers one person on up to two Macs, including all 1.x updates. 14-day full refund. Your licence key is on the confirmation page after checkout and by email.</p>
+
+<h2>Questions</h2>
+<h3>Why not the built-in window tiling?</h3>
+<p>macOS's own tiling gives you halves and corners by dragging. Snapfold adds four stacked rows, a click-the-zone map on one keypress, fill/restore, and spanning a window across displays — all on predictable hotkeys that never move between macOS versions.</p>
+<h3>What happens after the trial?</h3>
+<p>After 14 days the app asks for a licence key. Buying takes a minute and the key activates that Mac straight away.</p>
+<h3>I lost my key.</h3>
+<p>Email <a href="mailto:hendrik@hendrikexec.com">hendrik@hendrikexec.com</a> from the address you bought with, and it will be sent back.</p>
+
+<p style="margin-top:28px"><a class="btn" data-buy="snapfold" href="#">Buy Snapfold — $9</a>
+   <a class="btn secondary" href="/downloads/Snapfold-1.0.dmg">Download free trial</a></p>
+
+<footer class="site">
+  <p>© 2026 KineticStore. <a href="/terms.html">Licence terms</a> · <a href="mailto:hendrik@hendrikexec.com">hendrik@hendrikexec.com</a></p>
+</footer>
+</div>
+<script src="/config.js"></script>
+<script src="/buy.js"></script>
+<script src="/faq.js"></script>
+<script src="/chat.js"></script>
+</body>
+</html>

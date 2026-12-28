@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KineticStore — two small Mac display utilities</title>
+<meta name="description" content="Snapfold and Perch: two small Mac utilities for people who work on more than one display.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="/">KineticStore</a>
+  <nav><a href="/snapfold.html">Snapfold</a><a href="/perch.html">Perch</a><a href="/faq.html">FAQ</a><a href="/feedback.html">Feedback</a></nav>
+</header>
+
+<h1>Two small Mac utilities for people who work on more than one display.</h1>
+<p class="lede">Way too many people still drag windows around by hand. These two fix one thing each, do it quietly from the menu bar, and cost less than lunch.</p>
+
+<div class="products">
+
+  <article class="product">
+    <img class="icon" src="/img/snapfold.png" alt="Snapfold icon" width="96" height="96">
+    <h2>Snapfold</h2>
+    <p class="tag">Window snap zones for every display.</p>
+    <ul>
+      <li>Halves, quarters and four vertical rows by hotkey</li>
+      <li>Zone map — hit a key and click where the window goes</li>
+      <li>Drag to a screen edge or corner, with a live preview</li>
+      <li>Fill / restore, and span a window across all external displays</li>
+      <li>Works out every display its own way — hot-plug just works</li>
+    </ul>
+    <div class="foot">
+      <span class="price">$9</span>
+      <span>one-time</span>
+      <a class="btn" data-buy="snapfold" href="#">Buy Snapfold</a>
+      <a class="btn secondary" href="/snapfold.html">Details</a>
+    </div>
+  </article>
+
+  <article class="product">
+    <img class="icon" src="/img/perch.png" alt="Perch icon" width="96" height="96">
+    <h2>Perch</h2>
+    <p class="tag">The Dock, on every display.</p>
+    <ul>
+      <li>Mirrors your real Dock's pinned apps onto every other screen</li>
+      <li>Folders and the Trash included; hover magnification</li>
+      <li>Reads your Dock's own settings — add an app once, it's everywhere</li>
+      <li>Leaves the real Dock alone, follows monitors as they come and go</li>
+      <li>No permissions needed — just open it</li>
+    </ul>
+    <div class="foot">
+      <span class="price">$5</span>
+      <span>one-time</span>
+      <a class="btn" data-buy="perch" href="#">Buy Perch</a>
+      <a class="btn secondary" href="/perch.html">Details</a>
+    </div>
+  </article>
+  <article class="product coming">
+    <div class="icon placeholder" aria-hidden="true">12:00</div>
+    <h2>Above All Else</h2>
+    <p class="tag">An always-on-top sticky: the clock, today's meetings, your big todos.</p>
+    <ul>
+      <li>A panel that floats above every window, on any display, in 7 background colors</li>
+      <li>Big bold clock, today's date, and the next meetings from your own Calendar</li>
+      <li>Your top todos from Reminders, ranked — and a tomorrow switch</li>
+      <li>No account, no subscription, no AI needed, nothing leaves your Mac</li>
+      <li>Drag to move, corner to resize, right-click for the color, menu bar to show or hide</li>
+    </ul>
+    <div class="foot">
+      <span class="price">$12</span>
+      <span>when it lands</span>
+      <form class="waitlist" id="wl" novalidate>
+        <input type="email" id="wl-email" placeholder="you@example.com" aria-label="Your email">
+        <button class="btn" type="submit">Tell me when it's out</button>
+      </form>
+    </div>
+    <p class="waitnote" id="wl-note">One email, the day it ships. No list for anything else.</p>
+  </article>
+
+</div>
+
+<h2>The Desk Suite</h2>
+<p>One shop, small apps that each fix one thing: <b>Snapfold</b> for window zones, <b>Perch</b> for the Dock on every display, <b>Above All Else</b> for the sticky that tells you the day without an account. More coming: FocusGuard (stops apps stealing focus), Big TV (one window across two screens). A suite licence at <b>$49</b> is planned — one payment covers every app we ship in the suite. Join the list above and you will hear about it first.</p>
+
+<h2>Something wrong with one of them?</h2>
+<p>Bought an app and it misbehaves? <a href="/feedback.html">Tell us what is broken</a> — it goes straight to the person who builds it, and we reply within 2 business days. Bug reports are the most useful thing you can send us.</p>
+
+<h2>Every purchase comes the same way</h2>
+<div class="facts">
+  <div class="fact"><b>Free trial</b><span>14 days, full features, no card.</span></div>
+  <div class="fact"><b>Requirements</b><span>macOS 13 Ventura or later. Apple silicon and Intel.</span></div>
+  <div class="fact"><b>Licence</b><span>One person, up to two Macs. All 1.x updates included.</span></div>
+  <div class="fact"><b>Refund</b><span>14 days, no questions asked.</span></div>
+</div>
+
+<p>Buying is a one-time payment through Stripe. Your licence key arrives on the confirmation page and by email — paste it into the app and it is activated on that Mac. No subscription, no account, no telemetry.</p>
+
+<footer class="site">
+  <p>© 2026 KineticStore. Questions: <a href="mailto:hendrik@hendrikexec.com">hendrik@hendrikexec.com</a> · <a href="/terms.html">Licence terms</a></p>
+</footer>
+</div>
+<script src="/config.js"></script>
+<script src="/buy.js"></script>
+<script src="/faq.js"></script>
+<script src="/chat.js"></script>
+<script>
+(function () {
+  var f = document.getElementById("wl"); if (!f) return;
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var e = document.getElementById("wl-email").value.trim();
+    var note = document.getElementById("wl-note");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { note.textContent = "That email does not look right."; return; }
+    fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: "waitlist", app: "Above All Else", email: e, message: "waitlist signup" }) })
+      .then(function (r) { return r.ok ? { ok: true } : r.json().catch(function () { return {}; }); })
+      .then(function (j) {
+        if (j.ok) { note.textContent = "On the list. You will get one email the day Above All Else ships."; f.reset(); }
+        else { note.innerHTML = "The form is not wired up yet — <a href='mailto:hendrik@hendrikexec.com?subject=Above%20All%20Else%20%E2%80%94%20tell%20me%20when%20it%20ships&body=Please%20add%20me%20to%20the%20list%3A%20" + encodeURIComponent(e) + "'>email it instead</a>."; }
+      })
+      .catch(function () { note.textContent = "No connection — try again in a minute."; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+site/.vercel
+site/.env*
+dist/
+*.app/
+.DS_Store
