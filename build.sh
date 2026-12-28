@@ -8,7 +8,7 @@ dist="${here}/dist"
 mkdir -p "${dist}"
 
 build_one() {
-  local name="$1" src="$2" exe="$3" bundle_id="$4" plist_extra="$5"
+  local name="$1" src="$2" exe="$3" bundle_id="$4" plist_extra="$5" dmgname="${6:-$1}"
   local app="${dist}/${name}.app"
   echo "── ${name}"
   rm -rf "${app}"
@@ -67,7 +67,7 @@ PLIST
   cp -R "${app}" "${stage}/"
   ln -s /Applications "${stage}/Applications"
   cp "${here}/${src%%/*}/READ ME.txt" "${stage}/Read me.txt" 2>/dev/null || true
-  local dmg="${dist}/${name}-1.0.dmg"
+  local dmg="${dist}/${dmgname}-1.0.dmg"
   rm -f "${dmg}"
   hdiutil create -volname "${name} 1.0" -srcfolder "${stage}" -ov -format UDZO "${dmg}" >/dev/null
   rm -rf "${stage}"
@@ -77,4 +77,9 @@ PLIST
 BUY_BASE="${BUY_BASE:-https://kineticstore-apps.vercel.app}"
 build_one "Snapfold" "snapfold/src/Snapfold.swift" "Snapfold" "com.hendrikexec.snapfold" "    <key>BuyURL</key><string>${BUY_BASE}/snapfold.html</string>"
 build_one "Perch"    "perch/src/Perch.swift"       "Perch"    "com.hendrikexec.perch"    "    <key>BuyURL</key><string>${BUY_BASE}/perch.html</string>"
+build_one "Above All Else" "aboveall/src/AboveAllElse.swift" "AboveAllElse" "com.hendrikexec.aboveallelse" "    <key>BuyURL</key><string>${BUY_BASE}/above-all-else.html</string>
+    <key>NSCalendarsFullAccessUsageDescription</key><string>Above All Else shows today's meetings from your Calendar on the sticky.</string>
+    <key>NSCalendarsUsageDescription</key><string>Above All Else shows today's meetings from your Calendar on the sticky.</string>
+    <key>NSRemindersFullAccessUsageDescription</key><string>Above All Else shows your Reminders on the sticky.</string>
+    <key>NSRemindersUsageDescription</key><string>Above All Else shows your Reminders on the sticky.</string>" "AboveAllElse"
 ls -la "${dist}"

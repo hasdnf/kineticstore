@@ -35,7 +35,8 @@
     quit: ["quit"], version: ["macos", "version"], ventura: ["ventura", "macos"], sonoma: ["macos", "ventura"],
     "intel": ["intel"], arm: ["silicon"], m1: ["silicon"], m2: ["silicon"], m3: ["silicon"],
     invoice: ["receipt", "refund"], receipt: ["receipt"],
-    "new": ["new", "mac"], moved: ["new", "macs"], replaced: ["new", "macs"]
+    "new": ["new", "mac"], moved: ["new", "macs"], replaced: ["new", "macs"],
+    kinetic: ["irk", "solutions"], store: ["irk", "solutions"]
   };
 
   function tokens(s) {

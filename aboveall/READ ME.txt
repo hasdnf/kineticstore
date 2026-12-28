@@ -1,0 +1,31 @@
+Above All Else 1.0
+===================
+
+A small always-on-top sticky for the working day: a bold clock, today's meetings,
+and your big todos. No account. No subscription. No AI needed.
+
+INSTALL
+Drag Above All Else into your Applications folder and open it. It lives in the menu bar
+(an "All Else" item) as well as on screen. Nothing else to install.
+
+FIRST RUN
+macOS will ask for access to Calendar and to Reminders. Both are read on your Mac only.
+The app sends nothing anywhere; the only network call it can make is to Todoist, and only
+if you paste a Todoist API token into Settings.
+
+USING IT
+- Drag the sticky anywhere. Drag the bottom-right corner to change the width.
+- Right-click the sticky (or use the menu bar) for background color, transparency,
+  refresh and reset position.
+- TOMORROW flips the panel to tomorrow; it returns to today by itself after two minutes.
+- Click a meeting to open Calendar at that time.
+- Settings (menu bar > Settings…) turns the Reminders and Todoist sources on or off and
+  sets the app to open at login.
+
+LICENCE
+14-day free trial. A licence is a one-time purchase that covers you on up to two Macs.
+Buy, or enter the licence key from your purchase confirmation, from the menu bar >
+Licence…, or at https://kineticstore-apps.vercel.app/above-all-else.html
+
+macOS 13 or later. Apple silicon and Intel.
+(c) 2026 Irk Solutions.

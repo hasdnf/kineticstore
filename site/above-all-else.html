@@ -14,9 +14,16 @@
   <nav><a href="/snapfold.html">Snapfold</a><a href="/dockecho.html">DockEcho</a><a href="/above-all-else.html">Above All Else</a><a href="/faq.html">FAQ</a><a href="/feedback.html">Feedback</a></nav>
 </header>
 
-<h1>Above All Else</h1>
-<p class="lede">A small panel that sits above every window: the time in bold, today's meetings, your big todos. No account. No subscription. No AI needed.</p>
-<p style="color:var(--muted);font-size:15px">$12 when it ships · macOS 13+ · Apple silicon and Intel · in build right now</p>
+<div class="hero-product">
+  <img class="icon" src="/img/above-all-else.png" alt="Above All Else icon" width="128" height="128">
+  <div>
+    <h1>Above All Else</h1>
+    <p class="lede">A small panel that sits above every window: the time in bold, today's meetings, your big todos. No account. No subscription. No AI needed.</p>
+    <p><a class="btn" data-buy="aboveall" href="#">Buy Above All Else — $12</a>
+       <a class="btn secondary" href="/downloads/AboveAllElse-1.0.dmg">Download free trial</a></p>
+    <p style="color:var(--muted);font-size:15px">14-day trial · $12 one-time · macOS 13+ · Universal</p>
+  </div>
+</div>
 
 <h2>What it does</h2>
 <ul>
@@ -35,32 +42,6 @@
   <li>It does not need an AI. Everything on the panel comes from your own Calendar and Reminders.</li>
 </ul>
 
-<h2>Coming</h2>
-<p>Above All Else is in build. Put your email here and you get one message the day it is ready to buy, at $12, with a 14-day trial like the others.</p>
-<form class="waitlist" id="wl" novalidate>
-  <input type="email" id="wl-email" placeholder="you@example.com" aria-label="Your email">
-  <button class="btn" type="submit">Tell me when it is out</button>
-</form>
-<p class="waitnote" id="wl-note">One email, the day it ships. Nothing else.</p>
-<script>
-(function () {
-  var f = document.getElementById("wl"); if (!f) return;
-  f.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var e = document.getElementById("wl-email").value.trim(), note = document.getElementById("wl-note");
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { note.textContent = "That email does not look right."; return; }
-    fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ kind: "waitlist", app: "Above All Else", email: e, message: "waitlist signup" }) })
-      .then(function (r) { return r.ok ? { ok: true } : r.json().catch(function () { return {}; }); })
-      .then(function (j) {
-        if (j.ok) { note.textContent = "On the list. One email the day Above All Else ships."; f.reset(); }
-        else { note.innerHTML = "The form is not wired up yet — <a href='mailto:hendrik@hendrikexec.com?subject=Above All Else%20waitlist'>email it instead</a>."; }
-      })
-      .catch(function () { note.textContent = "No connection — try again in a minute."; });
-  });
-})();
-</script>
-
 <h2>Want it in the suite?</h2>
 <p>Above All Else will be part of the <b>Desk Suite</b> — the bundle line is <a href="/#suite">on the home page</a>. Members of the suite get every app we ship for one price.</p>
 
@@ -68,6 +49,7 @@
   <p>© 2026 Irk Solutions — tech fixes for everyday irks. <a href="/terms.html">Licence terms</a> · <a href="mailto:hendrik@hendrikexec.com">hendrik@hendrikexec.com</a></p>
 </footer>
 </div>
+<script src="/buy.js"></script>
 <script src="/faq.js"></script>
 <script src="/faq_match.js"></script>
 <script src="/chat.js"></script>
